@@ -1,0 +1,33 @@
+{
+  "name": "rabahdjd/devflow-rdv-medicaux",
+  "description": "Application web et mobile installable (PWA) de gestion de rendez-vous médicaux — Module DevOps (Thème 13)",
+  "type": "project",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Rabah Djouad",
+      "email": "rabahdjouad@gmail.com"
+    },
+    {
+      "name": "Feriel Chibane",
+      "email": "feriel.chibane@se.univ-bejaia.dz"
+    },
+    {
+      "name": "Inas Kaci",
+      "email": "ineskaci02@gmail.com"
+    },
+    {
+      "name": "Nesrine Khaine",
+      "email": "nesrinekhaine275@gmail.com"
+    }
+  ],
+  "require": {
+    "php": ">=8.0",
+    "ext-pdo": "*",
+    "ext-json": "*"
+  },
+  "scripts": {
+    "test": "php scripts/run_tests.php",
+    "openapi": "php scripts/validate_openapi.php"
+  }
+}

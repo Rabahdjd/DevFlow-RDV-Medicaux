@@ -1,0 +1,34 @@
+# Fichiers d'environnement et secrets
+.env
+.env.local
+.env.*.local
+
+# Dépendances PHP
+/vendor/
+
+# Journaux applicatifs (Logs)
+/logs/*.log
+!/logs/.gitkeep
+
+# Sauvegardes de base de données
+/backups/*.sql
+/backups/*.sql.gz
+!/backups/.gitkeep
+
+# Fichiers uploadés par les utilisateurs (sauf avatar par défaut)
+/uploads/*
+!/uploads/.gitkeep
+!/uploads/default-avatar.png
+
+# Fichiers système & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Cache & couverture de tests
+.phpunit.result.cache
+.phpunit.cache/
+coverage/
