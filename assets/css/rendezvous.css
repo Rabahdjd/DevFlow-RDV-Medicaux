@@ -1,0 +1,225 @@
+/* Styles spécifiques à la page de création de rendez-vous */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+body {
+    display: flex;
+    height: 100vh;
+    background-color: #f4f7fe;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #059669;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-logo {
+    padding: 25px 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.sidebar-logo i {
+    background: white;
+    color: #059669;
+    padding: 8px;
+    border-radius: 8px;
+}
+.nav-menu {
+    list-style: none;
+    padding: 10px 0;
+    flex: 1;
+}
+.nav-item {
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #a7f3d0;
+    text-decoration: none;
+    font-weight: 500;
+}
+.nav-item.active {
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+    border-left: 4px solid white;
+}
+
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.topbar {
+    padding: 20px 30px;
+    background: #f4f7fe;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.topbar h2 {
+    color: #2b3674;
+    font-size: 1.3rem;
+}
+
+.page-content {
+    padding: 0 30px 30px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+}
+.form-container {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    width: 100%;
+    max-width: 600px;
+    margin-top: 20px;
+}
+.form-container h3 {
+    color: #2b3674;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #2b3674;
+    font-weight: 600;
+}
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #f8fafc;
+    transition: 0.2s;
+}
+.form-control:focus {
+    border-color: #10b981;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(16,185,129,0.1);
+}
+
+/* Auto-complétion patient */
+.autocomplete-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    margin-top: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.autocomplete-list div {
+    padding: 10px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #edf2f7;
+    transition: all 0.2s;
+}
+.autocomplete-list div:last-child {
+    border-bottom: none;
+}
+.autocomplete-list div:hover {
+    background-color: #ecfdf5;
+    color: #059669;
+}
+
+/* Custom select (type consultation) */
+.custom-select {
+    position: relative;
+    width: 100%;
+}
+.custom-select .select-trigger {
+    width: 100%;
+    padding: 12px 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+.custom-select .select-trigger:hover {
+    border-color: #10b981;
+}
+.custom-select .select-trigger i {
+    transition: transform 0.2s;
+}
+.custom-select.open .select-trigger i {
+    transform: rotate(180deg);
+}
+.custom-select .select-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    margin-top: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.custom-select .select-options div {
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.custom-select .select-options div:hover {
+    background-color: #ecfdf5;
+    color: #059669;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 10px;
+}
+.btn-submit:hover {
+    background: #059669;
+}
+.info-bulle {
+    background: #ecfdf5;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 50px;
+    border-left: 4px solid #10b981;
+    color: #065f46;
+}

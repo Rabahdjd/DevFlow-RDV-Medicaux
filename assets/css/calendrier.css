@@ -1,0 +1,223 @@
+/* Styles spécifiques au calendrier */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+body {
+    display: flex;
+    height: 100vh;
+    background: #f4f7fe;
+    overflow: hidden;
+}
+.sidebar {
+    width: 250px;
+    background: #059669;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-logo {
+    padding: 25px 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.sidebar-logo i {
+    background: white;
+    color: #059669;
+    padding: 8px;
+    border-radius: 8px;
+}
+.nav-menu {
+    list-style: none;
+    padding: 10px 0;
+    flex: 1;
+}
+.nav-item {
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #a7f3d0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+}
+.nav-item:hover,
+.nav-item.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-left: 4px solid white;
+}
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.topbar {
+    padding: 20px 30px;
+    background: #f4f7fe;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.topbar h2 {
+    color: #2b3674;
+    font-size: 1.3rem;
+}
+.profile-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2b3674;
+    font-weight: 600;
+}
+.page-content {
+    padding: 0 30px 30px;
+    flex: 1;
+    overflow-y: auto;
+}
+.calendar-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+.fc-toolbar-title {
+    color: #2b3674 !important;
+}
+.fc-button-primary {
+    background: #059669 !important;
+    border-color: #059669 !important;
+}
+.fc-button-primary:hover {
+    background: #047857 !important;
+}
+.fc-day-today {
+    background: #ecfdf5 !important;
+}
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 500px;
+    max-width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.modal-content label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+.flex-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+.btn-green {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.btn-outline {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.btn-close {
+    background: #6b7280;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.patient-info-card {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+.patient-info-card p {
+    margin: 8px 0;
+}
+.custom-select {
+    position: relative;
+    width: 100%;
+}
+.custom-select .select-trigger {
+    width: 100%;
+    padding: 12px 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+.custom-select .select-trigger:hover {
+    border-color: #10b981;
+}
+.custom-select .select-trigger i {
+    transition: transform 0.2s;
+}
+.custom-select.open .select-trigger i {
+    transform: rotate(180deg);
+}
+.custom-select .select-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    margin-top: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.custom-select .select-options div {
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.custom-select .select-options div:hover {
+    background-color: #ecfdf5;
+    color: #059669;
+}
+
+

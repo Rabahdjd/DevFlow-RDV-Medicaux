@@ -1,0 +1,159 @@
+/* --- STYLES DE LA PAGE D'INSCRIPTION --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* On appelle l'image. 
+       Le "../" sert à sortir du dossier CSS pour aller chercher dans le dossier images */
+    /* background-image: url('/cabinet_medical/images/register_back.png');    */
+
+    /* Ces propriétés assurent que l'image s'adapte parfaitement à l'écran */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Le fond reste fixe si on défile sur un petit écran */
+    
+    /* Le reste ne change pas : ça centre la carte blanche */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.register-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 40px 50px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 650px;
+}
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo-container img {
+    height: 60px;
+    margin-bottom: 10px;
+}
+
+.logo-container h1 {
+    color: #1b5e20;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.logo-container h2 {
+    color: #2e7d32;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Grille à 2 colonnes comme sur l'image */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 5px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i.icon-left {
+    position: absolute;
+    left: 15px;
+    color: #4caf50;
+}
+
+.input-wrapper i.icon-right {
+    position: absolute;
+    right: 15px;
+    color: #4caf50;
+    cursor: pointer;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 12px 15px 12px 40px; /* Espace pour l'icône à gauche */
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-wrapper input:focus {
+    border-color: #4caf50;
+}
+
+.btn-submit {
+    grid-column: span 2;
+    background: linear-gradient(90deg, #4caf50, #5c6bc0);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: opacity 0.3s;
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #333;
+}
+
+.login-link a {
+    color: #5c6bc0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+    grid-column: span 2;
+}
+.alert-success { background-color: #d4edda; color: #155724; }
+.alert-danger { background-color: #f8d7da; color: #721c24; }
+
+/* Responsive pour téléphone */
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .btn-submit { grid-column: span 1; }
+    .alert { grid-column: span 1; }
+}
