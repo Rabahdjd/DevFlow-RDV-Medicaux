@@ -1,0 +1,130 @@
+/* Statistiques */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+.icon-patients { background: #ecfdf5; color: #10b981; }
+.icon-rdv { background: #eff6ff; color: #3b82f6; }
+.stat-info h4 {
+    color: #a3aed1;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+.stat-info p {
+    color: #2b3674;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+/* Planning du jour */
+.planning-container {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+.planning-header {
+    margin-bottom: 20px;
+    color: #2b3674;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #edf2f7;
+    padding-bottom: 15px;
+}
+.rdv-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    transition: 0.2s;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.rdv-card:hover { background: #fafafa; }
+.rdv-time {
+    font-weight: bold;
+    color: #2b3674;
+    min-width: 100px;
+}
+.rdv-info {
+    flex: 2;
+    border-left: 1px solid #edf2f7;
+    padding-left: 15px;
+}
+.rdv-info h4 { margin-bottom: 3px; color: #2b3674; }
+.rdv-info p { color: #718096; font-size: 0.8rem; }
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    display: inline-block;
+}
+.statut-select {
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+.alert-rdv {
+    background: #fee2e2;
+    padding: 12px;
+    border-radius: 12px;
+    color: #991b1b;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.rdv-actions i {
+    cursor: pointer;
+    color: #718096;
+    margin-left: 10px;
+}
+.rdv-actions i:hover { color: #059669; }
+.empty-state {
+    text-align: center;
+    color: #a3aed1;
+    padding: 30px;
+}
+
+/* ========== SELECT STYLE POUR LA MODALE ========== */
+#modalEditRdv select.form-control,
+#modalEditRdv select {
+    width: 100%; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 8px; background-color: #f8fafc; font-size: 0.95rem; font-family: inherit; transition: all 0.2s; cursor: pointer; appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>'); background-repeat: no-repeat; background-position: right 15px center; background-size: 16px;
+}
+#modalEditRdv select.form-control:focus,
+#modalEditRdv select:focus {
+    border-color: #10b981;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+#modalEditRdv select.form-control:hover,
+#modalEditRdv select:hover {
+    border-color: #10b981;
+}
