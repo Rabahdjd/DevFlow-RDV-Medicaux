@@ -1,0 +1,13 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+tests
+docs
+scripts/*.sql.gz
+backups
+logs/*.log
+*.md
+composer.lock
+vendor

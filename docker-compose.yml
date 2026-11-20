@@ -1,0 +1,68 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${DOCKER_IMAGE:-rabahdjd/devflow-rdv-medicaux:v1.0}
+    container_name: devflow_app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      MIN_CANCEL_HOURS: ${MIN_CANCEL_HOURS:-2}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-cabinet_medical}
+      DB_USER: ${DB_USER:-cabinet_user}
+      DB_PASSWORD: ${DB_PASSWORD:-cabinet_pass}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - devflow_net
+
+  db:
+    image: mysql:8.0
+    container_name: devflow_db
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-cabinet_medical}
+      MYSQL_USER: ${DB_USER:-cabinet_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-cabinet_pass}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_secure_pass}
+    volumes:
+      - devflow_db_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    networks:
+      - devflow_net
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: devflow_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - devflow_net
+
+volumes:
+  devflow_db_data:
+    driver: local
+
+networks:
+  devflow_net:
+    driver: bridge
