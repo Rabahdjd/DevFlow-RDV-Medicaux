@@ -1,0 +1,230 @@
+openapi: 3.0.3
+info:
+  title: API DevFlow Santé — Rendez-vous Médicaux (Web & Mobile PWA)
+  description: API REST unique pour l'application web, le portail patient (PWA) et la gestion du cabinet médical.
+  version: 1.0.0
+  contact:
+    name: Équipe DevFlow (Rabah Djouad, Feriel Chibane, Inas Kaci, Nesrine Khaine)
+    email: rabahdjouad@gmail.com
+
+servers:
+  - url: http://localhost:8080
+    description: Environnement Docker Local
+
+paths:
+  /health.php:
+    get:
+      summary: Healthcheck & Indicateurs d'exploitation
+      description: Retourne l'état système, latence MySQL et indicateurs métier (RDV du jour, praticiens).
+      responses:
+        '200':
+          description: Service opérationnel
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Service dégradé
+
+  /api/v1/auth.php:
+    get:
+      summary: Session utilisateur courante
+      parameters:
+        - name: action
+          in: query
+          schema:
+            type: string
+            enum: [me]
+      responses:
+        '200':
+          description: Statut de session JSON
+    post:
+      summary: Authentification ou inscription Patient
+      parameters:
+        - name: action
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [login, register, logout]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Authentification réussie
+        '201':
+          description: Compte patient créé
+        '401':
+          description: Identifiants incorrects
+
+  /api/v1/practitioners.php:
+    get:
+      summary: Rechercher des praticiens par spécialité, ville ou mot-clé
+      parameters:
+        - name: specialite
+          in: query
+          schema:
+            type: string
+        - name: ville
+          in: query
+          schema:
+            type: string
+        - name: q
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Liste des praticiens et filtres disponibles
+
+  /api/v1/slots.php:
+    get:
+      summary: Créneaux horaires disponibles pour un praticien et une date
+      parameters:
+        - name: practitioner_id
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Liste des créneaux libres générés selon l'agenda du praticien
+
+  /api/v1/appointments.php:
+    get:
+      summary: Lister les rendez-vous (Patient ou Cabinet)
+      security:
+        - SessionAuth: []
+      responses:
+        '200':
+          description: Liste des rendez-vous
+    post:
+      summary: Réserver un rendez-vous (motif facultatif, anti-double réservation)
+      security:
+        - SessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentCreateRequest'
+      responses:
+        '201':
+          description: Rendez-vous confirmé
+        '409':
+          description: Créneau indisponible ou déjà réservé
+    patch:
+      summary: Modifier un rendez-vous (respect du délai minimal paramétrable)
+      security:
+        - SessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id_rdv]
+              properties:
+                id_rdv:
+                  type: integer
+                date_rdv:
+                  type: string
+                  format: date
+                heure_rdv:
+                  type: string
+                motif:
+                  type: string
+                  nullable: true
+      responses:
+        '200':
+          description: Rendez-vous mis à jour
+    delete:
+      summary: Annuler un rendez-vous et libérer le créneau
+      security:
+        - SessionAuth: []
+      parameters:
+        - name: id_rdv
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Rendez-vous annulé
+
+  /api/export_patients.php:
+    get:
+      summary: Export CSV des patients du cabinet
+      security:
+        - SessionAuth: []
+      responses:
+        '200':
+          description: Fichier CSV UTF-8 BOM
+
+components:
+  securitySchemes:
+    SessionAuth:
+      type: apiKey
+      in: cookie
+      name: PHPSESSID
+
+  schemas:
+    AppointmentCreateRequest:
+      type: object
+      required: [practitioner_id, date_rdv, heure_rdv]
+      properties:
+        practitioner_id:
+          type: integer
+          example: 2
+        date_rdv:
+          type: string
+          format: date
+          example: "2026-12-03"
+        heure_rdv:
+          type: string
+          example: "10:30"
+        type_rdv:
+          type: string
+          enum: [Consultation, Contrôle / Suivi, Longue durée 3 mois, Longue durée 6 mois, Urgence]
+        motif:
+          type: string
+          nullable: true
+          description: Facultatif pour la confidentialité des données de santé
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: "UP"
+        service:
+          type: string
+          example: "devflow-rdv-medicaux"
+        version:
+          type: string
+          example: "1.0.0"
+        indicators:
+          type: object
+          properties:
+            appointments_today:
+              type: integer
+            active_practitioners:
+              type: integer
+            registered_patients:
+              type: integer
