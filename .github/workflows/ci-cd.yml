@@ -28,7 +28,7 @@ jobs:
       - name: Validate JSON and OpenAPI contract
         run: |
           python3 -c "import json; json.load(open('composer.json')); json.load(open('manifest.json'))"
-          python3 -c "import yaml; yaml.safe_load(open('docs/openapi.yaml'))"
+          ruby -EUTF-8 -ryaml -e "YAML.load_file('docs/openapi.yaml')"
           php scripts/validate_openapi.php
 
   automated-tests:
@@ -53,7 +53,8 @@ jobs:
           extensions: pdo, pdo_mysql, curl, mbstring, json
 
       - name: Init test database
-        run: mysql -h 127.0.0.1 -P 3306 -u root -proot_secure_pass cabinet_medical < database/init.sql
+        run: |
+          php -r '$pdo = new PDO("mysql:host=127.0.0.1;port=3306;charset=utf8mb4", "root", "root_secure_pass", [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]); $pdo->exec(file_get_contents("database/init.sql")); echo "DB initialized\n";'
 
       - name: Run test suite
         env:
@@ -69,6 +70,9 @@ jobs:
     name: Build Docker Image & PWA Bundle
     runs-on: ubuntu-latest
     needs: automated-tests
+    env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -88,7 +92,7 @@ jobs:
       - uses: docker/setup-buildx-action@v3
 
       - name: Login to Docker Hub
-        if: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
+        if: env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != ''
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -106,7 +110,7 @@ jobs:
       - uses: docker/build-push-action@v5
         with:
           context: .
-          push: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')) }}
+          push: ${{ env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != '' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')) }}
           tags: ${{ steps.meta.outputs.tags }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
