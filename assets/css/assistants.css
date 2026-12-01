@@ -1,0 +1,173 @@
+/* Styles spécifiques à la gestion des assistants */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+body {
+    display: flex;
+    height: 100vh;
+    background: #f4f7fe;
+    overflow: hidden;
+}
+.sidebar {
+    width: 250px;
+    background: #059669;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-logo {
+    padding: 25px 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.sidebar-logo i {
+    background: white;
+    color: #059669;
+    padding: 8px;
+    border-radius: 8px;
+}
+.nav-menu {
+    list-style: none;
+    padding: 10px 0;
+    flex: 1;
+}
+.nav-item {
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #a7f3d0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+}
+.nav-item:hover, .nav-item.active {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-left: 4px solid white;
+}
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.topbar {
+    padding: 20px 30px;
+    background: #f4f7fe;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.topbar h2 {
+    color: #2b3674;
+    font-size: 1.3rem;
+}
+.profile-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2b3674;
+    font-weight: 600;
+}
+.page-content {
+    padding: 0 30px 30px;
+    flex: 1;
+    overflow-y: auto;
+}
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf2f7;
+}
+th {
+    color: #2b3674;
+}
+.btn-green {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.btn-green:hover {
+    background: #059669;
+}
+.btn-outline {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-outline:hover {
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #059669;
+}
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 450px;
+    max-width: 90%;
+}
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+.flex-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+.alert {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.alert-success {
+    background: #d1fae5;
+    color: #065f46;
+}
+.alert-error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+hr {
+    margin: 15px 0;
+}
