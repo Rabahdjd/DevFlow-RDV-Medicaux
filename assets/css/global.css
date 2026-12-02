@@ -3,22 +3,24 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 body {
     display: flex;
     height: 100vh;
     background-color: #f4f7fe;
     overflow: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
 /* ========== SIDEBAR ========== */
 .sidebar {
     width: 250px;
-    background-color: #059669;
+    background: linear-gradient(180deg, #059669 0%, #047857 100%);
     color: white;
     display: flex;
     flex-direction: column;
+    box-shadow: 2px 0 12px rgba(5, 150, 105, 0.08);
 }
 .sidebar-logo {
     padding: 25px 20px;
@@ -27,12 +29,14 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
+    letter-spacing: 0.02em;
 }
 .sidebar-logo i {
     background: white;
     color: #059669;
     padding: 8px;
-    border-radius: 8px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 .nav-menu {
     list-style: none;
@@ -40,18 +44,20 @@ body {
     flex: 1;
 }
 .nav-item {
-    padding: 15px 25px;
+    padding: 13px 24px;
     display: flex;
     align-items: center;
-    gap: 15px;
-    color: #a7f3d0;
+    gap: 14px;
+    color: #d1fae5;
     text-decoration: none;
     font-weight: 500;
-    transition: 0.2s;
+    border-radius: 0 10px 10px 0;
+    margin-right: 12px;
+    transition: all 0.2s ease;
 }
 .nav-item:hover,
 .nav-item.active {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.14);
     color: white;
     border-left: 4px solid white;
 }
@@ -163,20 +169,24 @@ body {
     color: white;
     border: none;
     padding: 10px 20px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     font-weight: 600;
-    transition: 0.2s;
+    transition: all 0.2s ease;
 }
-.btn-green:hover { background: #059669; }
+.btn-green:hover {
+    background: #059669;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
+}
 .btn-outline {
     background: white;
     border: 1px solid #e2e8f0;
     padding: 10px 20px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     font-weight: 600;
-    transition: 0.2s;
+    transition: all 0.2s ease;
 }
 .btn-outline:hover { background: #ecfdf5; border-color: #10b981; color: #059669; }
 .flex-buttons {
