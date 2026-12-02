@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: ${DOCKER_IMAGE:-rabahdjd/devflow-rdv-medicaux:v1.0}
+    image: ${DOCKER_IMAGE:-rabahdjouad/devflow-rdv-medicaux:v1.0}
     container_name: devflow_app
     restart: unless-stopped
     ports:

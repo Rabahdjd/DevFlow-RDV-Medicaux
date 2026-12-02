@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 env:
-  DOCKER_IMAGE_NAME: rabahdjd/devflow-rdv-medicaux
+  DOCKER_IMAGE_NAME: rabahdjouad/devflow-rdv-medicaux
 
 jobs:
   lint-and-openapi:

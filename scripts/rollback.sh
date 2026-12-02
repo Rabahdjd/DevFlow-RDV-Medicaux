@@ -7,7 +7,7 @@ if [ -z "${PREV_TAG}" ]; then
     exit 1
 fi
 
-export DOCKER_IMAGE="rabahdjd/devflow-rdv-medicaux:${PREV_TAG}"
+export DOCKER_IMAGE="rabahdjouad/devflow-rdv-medicaux:${PREV_TAG}"
 
 echo "Rollback vers ${DOCKER_IMAGE}..."
 docker compose pull app || true

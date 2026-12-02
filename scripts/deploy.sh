@@ -2,7 +2,7 @@
 set -e
 
 TAG="${1:-v1.0}"
-export DOCKER_IMAGE="rabahdjd/devflow-rdv-medicaux:${TAG}"
+export DOCKER_IMAGE="rabahdjouad/devflow-rdv-medicaux:${TAG}"
 
 echo "Déploiement de ${DOCKER_IMAGE}..."
 if [ ! -f .env ] && [ -f .env.example ]; then

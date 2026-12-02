@@ -37,7 +37,7 @@ docker run -d -p 8080:80 \
   -e DB_USER=root \
   -e DB_PASSWORD= \
   --name devflow_app \
-  rabahdjd/devflow-rdv-medicaux:v1.0
+  rabahdjouad/devflow-rdv-medicaux:v1.0
 ```
 
 ## Comptes de test
@@ -59,7 +59,7 @@ La base est initialisée automatiquement au premier démarrage (`database/init.s
 Le workflow GitHub Actions (`.github/workflows/ci-cd.yml`) s'exécute à chaque push/PR sur `main` et `develop` :
 1. **Lint & OpenAPI** : vérification syntaxique PHP (`php -l`), validation JSON et contrôle du contrat `docs/openapi.yaml` via `scripts/validate_openapi.php`.
 2. **Tests & Non-régression API** : exécution sur un service MySQL 8.0 via `scripts/run_tests.php`.
-3. **Build** : image Docker (`rabahdjd/devflow-rdv-medicaux:v1.0`) + artefact client PWA (`devflow-pwa-client`).
+3. **Build** : image Docker (`rabahdjouad/devflow-rdv-medicaux:v1.0`) + artefact client PWA (`devflow-pwa-client`).
 4. **Smoke test** : démarrage de la stack Compose et test HTTP de `/health.php`, `/api/v1/practitioners.php` et `/patient_portal.php`.
 
 Scripts disponibles dans `scripts/` :
