@@ -74,7 +74,7 @@ Scripts disponibles dans `scripts/` :
 
 ## Équipe DevFlow
 
-- **Rabah Djouad** (`rabahdjouad@gmail.com`)
-- **Feriel Chibane** (`feriel.chibane@se.univ-bejaia.dz`)
-- **Inas Kaci** (`ineskaci02@gmail.com`)
-- **Nesrine Khaine** (`nesrinekhaine275@gmail.com`)
+- **Rabah Djouad** (`@Rabahdjd` — `rabahdjouad@gmail.com`)
+- **Feriel Chibane** (`@feerielch` — `ferielchibanepro@gmail.com`)
+- **Inas Kaci** (`@Ineskaci` — `ineskaci02@gmail.com`)
+- **Nesrine Khaine** (`@nesrinekhaine275-spec` — `nesrinekhaine275@gmail.com`)
