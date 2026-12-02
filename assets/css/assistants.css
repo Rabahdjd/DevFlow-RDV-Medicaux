@@ -13,7 +13,7 @@ body {
 }
 .sidebar {
     width: 250px;
-    background: #059669;
+    background: linear-gradient(180deg, #059669 0%, #047857 100%);
     color: white;
     display: flex;
     flex-direction: column;
@@ -86,7 +86,7 @@ body {
     border-radius: 15px;
     padding: 25px;
     margin-bottom: 25px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border: 1px solid #eef2f7; box-shadow: 0 4px 20px rgba(15,23,42,0.04);
 }
 table {
     width: 100%;
@@ -111,7 +111,7 @@ th {
     transition: 0.2s;
 }
 .btn-green:hover {
-    background: #059669;
+    background: linear-gradient(180deg, #059669 0%, #047857 100%);
 }
 .btn-outline {
     background: white;

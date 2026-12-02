@@ -20,23 +20,25 @@ $userName = trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''));
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, sans-serif;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
         }
         body {
             display: flex;
             min-height: 100vh;
             background-color: #f4f7fe;
             color: #2b3674;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Sidebar identique au thème Cabinet Médical (global.css) */
+        /* Sidebar émeraude fidèle au thème Cabinet Médical (global.css) */
         .sidebar {
             width: 250px;
-            background-color: #059669;
+            background: linear-gradient(180deg, #059669 0%, #047857 100%);
             color: white;
             display: flex;
             flex-direction: column;
             flex-shrink: 0;
+            box-shadow: 2px 0 12px rgba(5, 150, 105, 0.08);
         }
         .sidebar-logo {
             padding: 25px 20px;
@@ -45,12 +47,14 @@ $userName = trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''));
             display: flex;
             align-items: center;
             gap: 12px;
+            letter-spacing: 0.02em;
         }
         .sidebar-logo i {
             background: white;
             color: #059669;
             padding: 8px;
-            border-radius: 8px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         }
         .nav-menu {
             list-style: none;
@@ -58,29 +62,30 @@ $userName = trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''));
             flex: 1;
         }
         .nav-item {
-            padding: 15px 25px;
+            padding: 13px 24px;
             display: flex;
             align-items: center;
-            gap: 15px;
-            color: #a7f3d0;
+            gap: 14px;
+            color: #d1fae5;
             text-decoration: none;
             font-weight: 500;
-            transition: 0.2s;
+            border-radius: 0 10px 10px 0;
+            margin-right: 12px;
+            transition: all 0.2s ease;
             cursor: pointer;
             border: none;
             background: transparent;
-            width: 100%;
+            width: calc(100% - 12px);
             text-align: left;
             font-size: 1rem;
         }
         .nav-item:hover,
         .nav-item.active {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.14);
             color: white;
             border-left: 4px solid white;
         }
 
-        /* Zone principale */
         .main-area {
             flex: 1;
             display: flex;
@@ -117,11 +122,10 @@ $userName = trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''));
             background-color: white;
             padding: 8px 15px;
             border-radius: 40px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
             color: #2b3674;
             font-weight: 600;
             font-size: 0.9rem;
-            text-decoration: none;
         }
         .profile-pill i { color: #10b981; }
 
@@ -131,12 +135,12 @@ $userName = trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''));
             overflow-y: auto;
         }
 
-        /* Cartes et recherche (même style que index.css / patients.css) */
         .search-card {
             background: white;
-            border-radius: 15px;
+            border-radius: 16px;
             padding: 22px 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f7;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
             margin-bottom: 25px;
         }
         .search-card h3 {
@@ -153,15 +157,17 @@ $userName = trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''));
             width: 100%;
             padding: 11px 14px;
             border: 1px solid #e2e8f0;
-            border-radius: 8px;
+            border-radius: 10px;
             background: #f8fafc;
             font-size: 0.95rem;
             color: #2b3674;
+            transition: all 0.2s ease;
         }
         .form-control:focus {
             border-color: #10b981;
             outline: none;
-            box-shadow: 0 0 0 3px rgba(16,185,129,0.1);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(16,185,129,0.14);
         }
 
         .btn-green {
@@ -169,24 +175,28 @@ $userName = trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''));
             color: white;
             border: none;
             padding: 11px 20px;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             font-weight: 600;
             font-size: 0.95rem;
-            transition: 0.2s;
+            transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             text-decoration: none;
         }
-        .btn-green:hover { background: #059669; }
+        .btn-green:hover {
+            background: #059669;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
+        }
         .btn-outline {
             background: white;
             border: 1px solid #e2e8f0;
             color: #2b3674;
             padding: 9px 16px;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             font-weight: 600;
             font-size: 0.9rem;
@@ -194,6 +204,7 @@ $userName = trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''));
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            transition: all 0.2s ease;
         }
         .btn-outline:hover { background: #ecfdf5; border-color: #10b981; color: #059669; }
 
@@ -204,14 +215,19 @@ $userName = trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''));
         }
         .card {
             background: white;
-            border-radius: 15px;
+            border-radius: 16px;
             padding: 22px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-            border: 1px solid #edf2f7;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+            border: 1px solid #eef2f7;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 15px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
         }
         .prac-header {
             display: flex;
@@ -260,18 +276,19 @@ $userName = trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''));
             font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
+            transition: 0.2s;
         }
         .btn-edit { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
         .btn-edit:hover { background: #d1fae5; }
         .btn-cancel { background: #fee2e2; color: #991b1b; }
         .btn-cancel:hover { background: #fecaca; }
 
-        /* Modale (identique à global.css) */
         .modal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(2px);
             align-items: center;
             justify-content: center;
             z-index: 1000;
@@ -281,11 +298,12 @@ $userName = trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''));
         .modal-content {
             background: white;
             padding: 28px;
-            border-radius: 15px;
+            border-radius: 16px;
             width: 500px;
             max-width: 100%;
             max-height: 88vh;
             overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
         }
         .modal-head {
             display: flex;
@@ -324,8 +342,9 @@ $userName = trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''));
             font-size: 0.85rem;
             color: #2b3674;
             cursor: pointer;
+            transition: all 0.15s ease;
         }
-        .slot-btn:hover { border-color: #10b981; color: #059669; }
+        .slot-btn:hover { border-color: #10b981; color: #059669; background: #ecfdf5; }
         .slot-btn.selected {
             background: #10b981;
             color: white;

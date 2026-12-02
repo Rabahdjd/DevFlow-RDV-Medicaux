@@ -26,7 +26,7 @@ services:
     image: mysql:8.0
     container_name: devflow_db
     restart: unless-stopped
-    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --skip-character-set-client-handshake
     environment:
       MYSQL_DATABASE: ${DB_NAME:-cabinet_medical}
       MYSQL_USER: ${DB_USER:-cabinet_user}

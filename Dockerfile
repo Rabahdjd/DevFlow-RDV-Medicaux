@@ -9,12 +9,14 @@ RUN { \
         echo 'opcache.max_accelerated_files=4000'; \
     } > /usr/local/etc/php/conf.d/opcache.ini \
     && { \
+        echo 'default_charset="UTF-8"'; \
         echo 'expose_php=Off'; \
         echo 'display_errors=Off'; \
         echo 'log_errors=On'; \
         echo 'error_log=/dev/stderr'; \
         echo 'date.timezone=Africa/Algiers'; \
-    } > /usr/local/etc/php/conf.d/php-prod.ini
+    } > /usr/local/etc/php/conf.d/php-prod.ini \
+    && echo 'AddDefaultCharset UTF-8' > /etc/apache2/conf-enabled/charset-utf8.conf
 
 WORKDIR /var/www/html
 COPY . /var/www/html/
