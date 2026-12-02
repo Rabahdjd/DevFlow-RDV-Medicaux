@@ -57,11 +57,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#059669">
     <link rel="manifest" href="manifest.json">
-    <title>DevFlow Santé — Authentification</title>
+    <title>Cabinet Médical - Authentification</title>
     <link rel="stylesheet" href="assets/css/authentification.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
 
@@ -70,13 +70,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="header">
                 <div class="logo-area">
                     <img src="images/logo.png" alt="Logo" class="logo-image" onerror="this.style.display='none'">
-                    <span class="logo-text">DEVFLOW SANTÉ</span>
+                    <span class="logo-text">CABINET MEDICAL</span>
                 </div>
                 <h2>Authentification</h2>
             </div>
 
             <?php if (!empty($erreur)): ?>
-                <div style="background-color: #ffebee; color: #c62828; padding: 10px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-size: 14px; border: 1px solid #ffcdd2;">
+                <div class="error-msg">
                     <?php echo $erreur; ?>
                 </div>
             <?php endif; ?>
@@ -102,11 +102,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <button type="submit" class="btn-login">SE CONNECTER</button>
             </form>
 
-            <div style="margin-top: 18px; text-align: center; font-size: 13.5px; color: #475569;">
-                <p style="margin-bottom: 8px;">Nouveau patient ? <a href="register.php" style="color: #2563eb; font-weight: 600; text-decoration: none;">Créer un compte patient</a></p>
-                <a href="patient_portal.php" style="display: inline-flex; align-items: center; gap: 6px; color: #0ea5e9; font-weight: 600; text-decoration: none;">
-                    <i class="fa-solid fa-mobile-screen-button"></i> Consulter les praticiens (Web & Mobile PWA)
-                </a>
+            <div class="footer-links">
+                <a href="patient_portal.php"><i class="fas fa-calendar-check" style="color:#2e7d32;"></i> Espace Patient (RDV)</a>
+                <a href="register.php" class="signup">Créer un compte</a>
             </div>
         </div>
     </div>

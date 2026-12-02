@@ -38,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $patStmt->execute([$userId, $nom, $prenom, $date_naissance, $telephone, $email]);
 
                 log_info("Nouveau compte Patient créé", ['email' => $email]);
-                $message = "<div class='alert alert-success'>Compte patient créé avec succès ! <a href='login.php'>Se connecter</a></div>";
+                $message = "<div class='alert alert-success'>Compte créé avec succès ! <a href='login.php'>Se connecter</a></div>";
             }
         } catch (PDOException $e) {
             if ($e->getCode() == 23000) {
@@ -55,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Créer un compte Patient - DevFlow Santé</title>
+    <title>Créer un compte - Cabinet Médical</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/register.css">
 </head>
@@ -63,9 +63,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <div class="register-card">
     <div class="logo-container">
-        <img src="images/logo.png" alt="Logo DevFlow Santé" onerror="this.style.display='none'">
-        <h1>DEVFLOW SANTÉ</h1>
-        <h2>Inscription Patient</h2>
+        <img src="images/logo.png" alt="Logo Cabinet Médical" onerror="this.style.display='none'">
+        <h1>CABINET MEDICAL</h1>
+        <h2>Créer un Compte Patient</h2>
     </div>
 
     <?php if (!empty($message)) echo $message; ?>
@@ -93,17 +93,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </div>
         </div>
         <div class="input-group">
-            <label>Date de naissance</label>
-            <div class="input-wrapper">
-                <i class="fa-regular fa-calendar icon-left"></i>
-                <input type="date" name="date_naissance" required value="1995-01-01">
-            </div>
-        </div>
-        <div class="input-group">
             <label>Numéro de Mobile</label>
             <div class="input-wrapper">
                 <i class="fa-solid fa-phone icon-left"></i>
-                <input type="tel" name="telephone" required placeholder="05XX XX XX XX">
+                <input type="tel" name="telephone" required placeholder="Numéro de Mobile">
             </div>
         </div>
         <div class="input-group">
@@ -120,7 +113,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <input type="password" name="confirmPassword" required placeholder="••••••••••••">
             </div>
         </div>
-        <button type="submit" class="btn-submit">CRÉER MON COMPTE</button>
+        <div class="input-group" style="grid-column: span 2;">
+            <label>Date de naissance</label>
+            <div class="input-wrapper">
+                <i class="fa-regular fa-calendar icon-left"></i>
+                <input type="date" name="date_naissance" required value="1995-01-01">
+            </div>
+        </div>
+        <button type="submit" class="btn-submit">S'INSCRIRE</button>
     </form>
 
     <div class="login-link">

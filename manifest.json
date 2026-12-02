@@ -1,11 +1,11 @@
 {
-  "name": "DevFlow Santé — Rendez-vous Médicaux",
-  "short_name": "DevFlow RDV",
-  "description": "Application web et mobile installable (PWA) de prise de rendez-vous médicaux en ligne.",
+  "name": "Cabinet Médical — Rendez-vous en ligne",
+  "short_name": "Cabinet RDV",
+  "description": "Prise de rendez-vous médicaux en ligne",
   "start_url": "/patient_portal.php",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#0f172a",
+  "background_color": "#f4f7fe",
+  "theme_color": "#059669",
   "orientation": "portrait-primary",
   "icons": [
     {
